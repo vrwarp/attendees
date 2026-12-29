@@ -115,8 +115,52 @@ export const initBase = (): void => {
     }
   };
 
+  // Collapsible desktop sidebar + mobile slide-out drawer
+  const initSidebarShell = (): void => {
+    const toggle = document.getElementById('ds-nav-toggle');
+    const backdrop = document.getElementById('ds-sidebar-backdrop');
+    if (!toggle || toggle.dataset.bound) return;
+    toggle.dataset.bound = '1';
+
+    const isDesktop = () => window.matchMedia('(min-width: 992px)').matches;
+    try {
+      if (isDesktop() && localStorage.getItem('ds-sidebar-collapsed') === '1') {
+        document.body.classList.add('ds-sidebar-collapsed');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
+    const closeDrawer = () => {
+      document.body.classList.remove('ds-drawer-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+
+    toggle.addEventListener('click', () => {
+      if (isDesktop()) {
+        const collapsed = document.body.classList.toggle('ds-sidebar-collapsed');
+        toggle.setAttribute('aria-expanded', String(!collapsed));
+        try {
+          localStorage.setItem('ds-sidebar-collapsed', collapsed ? '1' : '0');
+        } catch {}
+      } else {
+        const open = document.body.classList.toggle('ds-drawer-open');
+        toggle.setAttribute('aria-expanded', String(open));
+      }
+    });
+
+    backdrop?.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('ds-drawer-open')) {
+        closeDrawer();
+      }
+    });
+  };
+
   const onReady = () => {
     initThemeToggle();
+    initSidebarShell();
     highlightActiveNavbar();
   };
 

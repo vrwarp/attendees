@@ -42,7 +42,7 @@ const columns = [
     dataField: 'attending',
     sortOrder: 'asc',
     dataHtmlTitle: SORT_HINT,
-    width: '30%',
+    minWidth: 150,
     validationRules: [{ type: 'required' }],
     calculateDisplayValue: 'attending__attendee__infos__names__original', // a function can't be used remotely
     cellTemplate: 'attendingCell',
@@ -52,6 +52,8 @@ const columns = [
   },
   {
     dataField: 'character',
+    minWidth: 100,
+    hidingPriority: 3,
     dataHtmlTitle: SORT_HINT,
     validationRules: [{ type: 'required' }],
     // Keeps the gathering's default character from overwriting a chosen one.
@@ -63,7 +65,8 @@ const columns = [
   {
     dataField: 'gathering',
     sortOrder: 'asc',
-    width: '20%',
+    minWidth: 140,
+    hidingPriority: 2,
     dataHtmlTitle: SORT_HINT,
     validationRules: [{ type: 'required' }],
     caption: 'Gathering in Meet',
@@ -104,6 +107,8 @@ const columns = [
   },
   {
     dataField: 'category',
+    minWidth: 100,
+    hidingPriority: 1,
     dataHtmlTitle: SORT_HINT,
     validationRules: [{ type: 'required' }],
     editorOptions: { showClearButton: true },
@@ -128,7 +133,7 @@ const columns = [
     allowGrouping: false,
     cellTemplate: 'signatureCell',
   },
-  { dataField: 'infos.note', width: '10%', allowGrouping: false, caption: 'Note', dataType: 'string' },
+  { dataField: 'infos.note', minWidth: 110, hidingPriority: 0, allowGrouping: false, caption: 'Note', dataType: 'string' },
   hiddenName('attending__attendee__first_name', 'first name'),
   hiddenName('attending__attendee__last_name', 'last name'),
   hiddenName('attending__attendee__first_name2', 'first name 2'),
@@ -149,6 +154,7 @@ const gridOptions = {
   searchPanel: { visible: true, width: 150, placeholder: 'search name or activities ...' },
   allowColumnReordering: true,
   columnAutoWidth: true,
+  columnHidingEnabled: true,
   allowColumnResizing: true,
   columnResizingMode: 'nextColumn',
   hoverStateEnabled: true,

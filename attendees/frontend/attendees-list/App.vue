@@ -2,18 +2,19 @@
 <template>
   <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
     <div class="d-flex">
-      <h3 class="mb-0">Attendees and activities:</h3>
+      <h1 class="h3 mb-0">Attendees &amp; Activities</h1>
     </div>
     <div class="flex-grow-1" style="min-width: 220px; max-width: 520px;">
       <DxTagBox
         ref="tagBox"
         class="meet-tag-box"
         label="Wanna add activity columns?"
+        label-mode="hidden"
         :data-source="meetSource"
         value-expr="id"
         display-expr="display_name"
         :show-clear-button="true"
-        placeholder="select activities..."
+        placeholder="Add activity columns..."
         width="100%"
         :search-enabled="true"
         :grouped="true"
@@ -28,7 +29,7 @@
         title="add a new attendee"
         role="button"
         :href="dataset.createAttendeeUrn"
-      >+Add Attendee</a>
+      >+ Add Attendee</a>
     </div>
   </div>
 

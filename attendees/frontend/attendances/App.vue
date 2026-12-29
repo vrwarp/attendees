@@ -76,7 +76,10 @@ const charactersDataSource = new DataSource({
         throw toStoreError(error);
       }
       // Select the remembered characters again, once the box has the new list.
-      setTimeout(() => charactersBox?.option('value', stored('selectedCharacterSlugs') || []));
+      const remembered = stored('selectedCharacterSlugs');
+      if (Array.isArray(remembered) && remembered.length > 0) {
+        setTimeout(() => charactersBox?.option('value', remembered));
+      }
       return result.data;
     },
   }),
@@ -125,7 +128,7 @@ const onTillChanged = () => {
 const onCharactersChanged = (e: any) => {
   characters = e.value || [];
   accessItemFromSessionStorage(STORAGE_KEY, 'selectedCharacterSlugs', e.value);
-  filtersRef.value?.validate();
+  if (e.event || characters.length > 0) filtersRef.value?.validate();
   updateGenerateButton();
   refreshGrid();
 };
@@ -228,7 +231,7 @@ onMounted(() => {
   <div class="attendance-container">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
       <div class="d-flex">
-        <h3 class="mb-0">All Attendances</h3>
+        <h1 class="h3 mb-0">All Attendances</h1>
       </div>
       <div>
         <DxCheckBox

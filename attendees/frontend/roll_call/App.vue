@@ -1,16 +1,24 @@
 <template>
   <div class="roster-container">
-    <div class="d-flex justify-content-between">
-      <div class="d-flex">
-        <h3>Roster 點名單</h3>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <div class="d-flex align-items-center gap-2">
+        <h1 class="h3 mb-0">Roster 點名單</h1>
       </div>
-      <div class="d-flex">
+      <div class="d-flex align-items-center gap-2">
+        <button
+          type="button"
+          class="btn btn-outline-secondary btn-sm d-md-none"
+          :aria-expanded="String(filtersOpen)"
+          aria-controls="roll-call-filters"
+          @click="filtersOpen = !filtersOpen"
+        >
+          {{ filtersOpen ? 'Hide Filters' : 'Show Filters' }}
+        </button>
         <a
           target="_blank"
           href="/persons/attendee/new?familyName=without"
-          style="padding: 5px; text-decoration: none; height: 1.6rem"
           role="button"
-          class="btn btn-outline-success btn-sm add-attendee"
+          class="btn btn-outline-success btn-sm add-attendee text-nowrap"
           title="add a new attendee without assigning families in a new tab"
           aria-label="+ Attendee"
         >
@@ -22,8 +30,14 @@
 
     <SignaturePopup ref="signature" />
 
-    <form ref="filtersElement" class="filters-dxform" @submit.prevent>
-      <DxForm ref="filtersForm" :col-count="12" :items="filterItems" />
+    <form
+      id="roll-call-filters"
+      ref="filtersElement"
+      class="filters-dxform mb-2"
+      :class="{ 'd-none d-md-block': !filtersOpen }"
+      @submit.prevent
+    >
+      <DxForm ref="filtersForm" :col-count-by-screen="{ xs: 1, sm: 1, md: 4, lg: 12 }" :items="filterItems" />
     </form>
 
     <DxDataGrid
@@ -36,6 +50,7 @@
       :filter-row="filterRow"
       :allow-column-reordering="true"
       :column-auto-width="true"
+      :column-hiding-enabled="true"
       :allow-column-resizing="true"
       column-resizing-mode="nextColumn"
       :hover-state-enabled="true"
@@ -110,6 +125,7 @@ import {
 
 const props = defineProps<{ dataset: Record<string, string> }>();
 const endpoints = props.dataset;
+const filtersOpen = ref(true);
 const gradeConverter = JSON.parse(document.getElementById('organization-grade-converter')?.textContent || '[]');
 
 const stored = (key: string, value?: unknown) =>
@@ -583,16 +599,19 @@ const columns: any[] = [
   },
   {
     dataField: 'team',
+    minWidth: 110,
+    hidingPriority: 4,
     dataHtmlTitle: SORT_HINT,
     editorOptions: { showClearButton: true },
     lookup: { valueExpr: 'id', displayExpr: 'display_name', dataSource: teamLookup },
   },
-  { dataField: 'start', caption: 'Time in', dataType: 'datetime', editorOptions: dateTimeEditor },
-  { dataField: 'finish', caption: 'Time out', dataType: 'datetime', editorOptions: dateTimeEditor },
+  { dataField: 'start', caption: 'Time in', minWidth: 145, hidingPriority: 2, dataType: 'datetime', editorOptions: dateTimeEditor },
+  { dataField: 'finish', caption: 'Time out', minWidth: 145, hidingPriority: 1, dataType: 'datetime', editorOptions: dateTimeEditor },
   {
     dataField: 'file_path',
     caption: 'signature',
     width: 100,
+    hidingPriority: 3,
     allowFiltering: false,
     allowSorting: false,
     allowGrouping: false,
@@ -613,7 +632,7 @@ const columns: any[] = [
     dataType: 'string',
     editorOptions: { autoResizeEnabled: true },
   },
-  { dataField: 'infos.note', caption: 'Note', dataType: 'string', editorOptions: { autoResizeEnabled: true } },
+  { dataField: 'infos.note', caption: 'Note', minWidth: 120, hidingPriority: 0, dataType: 'string', editorOptions: { autoResizeEnabled: true } },
   { dataField: 'encoded_file', allowFiltering: false, allowSorting: false, allowGrouping: false, dataType: 'string', visible: false },
 ];
 

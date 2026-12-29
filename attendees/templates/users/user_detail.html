@@ -4,8 +4,8 @@
 {% block title %}User: {{ object.username }}{% endblock %}
 
 {% block content %}
-<div class="container">
-  <div id = "alertId" class="alert alert-dismissible alert-success d-none">
+<div class="ds-readable-page">
+  <div id="alertId" class="alert alert-dismissible alert-success d-none" role="status">
     All datagrid view settings are now cleared!
     <button type="button"
             class="btn-close"
@@ -13,46 +13,49 @@
             aria-label="Close">
     </button>
   </div>
-  <div class="row">
-    <div class="col-sm-12">
 
-      <h2>{{ object.username }}</h2>
-      {% if object.name %}
-        <p>{{ object.name }}</p>
-      {% endif %}
+  <div class="card p-4 mb-3">
+    <h1 class="h3 mb-1">{{ object.username }}</h1>
+    {% if object.name %}
+      <p class="text-muted mb-0">{{ object.name }}</p>
+    {% endif %}
+  </div>
+
+  {% if object == request.user %}
+  <div class="card p-4 mb-3">
+    <h2 class="h5 mb-3">Account &amp; Security</h2>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-primary"
+         href="{% url 'users:update' %}"
+         role="button">
+        Name
+      </a>
+      <a class="btn btn-secondary"
+         href="{% url 'account_email' %}"
+         role="button">
+        E-Mail
+      </a>
+      <a class="btn btn-outline-secondary"
+         title="Multi-Factor Authentication"
+         href="{% url 'mfa_index' %}"
+         role="button">
+        2FA
+      </a>
     </div>
   </div>
 
-{% if object == request.user %}
-<!-- Action buttons -->
-<div class="row">
-
-  <div class="col-sm-12">
-    <a class="btn btn-success"
-       href="{% url 'users:update' %}"
-       role="button">
-      Name
-    </a>
-    <a class="btn btn-primary"
-       href="{% url 'account_email' %}"
-       role="button">
-      E-Mail
-    </a>
-    <a class="btn btn-info"
-       title="Multi-Factor Authentication"
-       href="{% url 'mfa_index' %}"
-       role="button">
-      2FA
-    </a>
-    <button class="btn btn-danger"
-            onclick="if(confirm('Are you sure to clear all datagrid VIEW settings? (data will NOT change)')) Attendees.utilities.deleteAllDevextremeSettings();">
-      Clear settings
-    </button>
+  <div class="card p-4 border-danger-subtle">
+    <h2 class="h6 text-danger mb-2">Reset Workspace Preferences</h2>
+    <p class="small text-muted mb-3">
+      Clears saved table column order, filters, and sort preferences in this browser. Congregation data is not affected.
+    </p>
+    <div>
+      <button class="btn btn-outline-danger btn-sm"
+              onclick="if(confirm('Are you sure to clear all datagrid VIEW settings? (data will NOT change)')) Attendees.utilities.deleteAllDevextremeSettings();">
+        Clear settings
+      </button>
+    </div>
   </div>
-
-</div>
-<!-- End Action buttons -->
-{% endif %}
-
+  {% endif %}
 </div>
 {% endblock content %}
