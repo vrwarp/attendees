@@ -61,11 +61,11 @@ onUnmounted(() => stopWatching());
 </script>
 
 <template>
-  <div class="d-flex justify-content-between">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
     <div class="d-flex">
-      <h3>Calendar</h3>
+      <h3 class="mb-0">Calendar</h3>
     </div>
-    <div class="d-flex w-75">
+    <div class="d-flex flex-grow-1" style="min-width: 220px; max-width: 560px;">
       <DxSelectBox
         id="calendar-selector"
         :value="calendar"

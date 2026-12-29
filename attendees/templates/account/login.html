@@ -27,7 +27,7 @@
 
 <div class="mb-4">
     <a href="{% url 'account_request_login_code' %}"
-       class="btn btn-outline-info w-100 py-2"
+       class="btn btn-outline-secondary w-100 py-2"
        title="Once MFA/passkey enforced, this code will still need MFA/passkey to sign in.">
         <i class="fas fa-envelope"></i> {% translate "Mail me a magic code" %}
         {% if mfa_enforced %}
@@ -81,7 +81,6 @@
   {% endif %}
   <button class="primaryAction btn btn-primary" type="submit">{% translate "Sign In" %}</button>
   {% endif %}
-  <a class="button secondaryAction btn btn-outline-warning" href="{% url 'account_reset_password' %}">{% translate "Forgot Password?" %}</a>
 </form>
 
 {% endblock %}

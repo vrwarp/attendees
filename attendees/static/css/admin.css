@@ -27,3 +27,10 @@
     transform: none;
   }
 }
+
+/* Stage 1: Prevent mobile horizontal overflow on wide JSON/changelist tables */
+#changelist .results {
+  overflow-x: auto;
+  max-width: 100%;
+}
+

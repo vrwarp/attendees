@@ -125,8 +125,6 @@ const generate = async () => {
 };
 
 onMounted(() => {
-  // The required mark on the empty meets box shows from the start.
-  filtersRef.value?.validate();
   // The browser suites select every meet through this.
   const attendees = ((window as any).Attendees ||= {});
   attendees.gatherings = { selectAllMeets: () => filtersRef.value?.selectAllMeets() };
@@ -135,9 +133,9 @@ onMounted(() => {
 
 <template>
   <div class="gathering-container">
-    <div class="d-flex justify-content-between">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
       <div class="d-flex">
-        <h3>Gathering list</h3>
+        <h3 class="mb-0">Gathering list</h3>
       </div>
       <div>
         <DxCheckBox
@@ -154,8 +152,7 @@ onMounted(() => {
           switched-off-text="Editing disabled"
           switched-on-text="Editing enabled"
           hint="Toggle Editing mode"
-          width="18%"
-          height="110%"
+          :width="155"
           :on-value-changed="onEditingChanged"
         />
         <div class="d-flex">
@@ -163,7 +160,6 @@ onMounted(() => {
             id="generate-gatherings"
             :disabled="generateDisabled"
             text="Generate Gatherings"
-            height="1.5rem"
             hint="Disabled when multiple meets selected or no duration filled"
             :on-click="generate"
           />

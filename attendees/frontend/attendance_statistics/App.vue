@@ -333,9 +333,9 @@ const items = [
 </script>
 
 <template>
-  <div class="d-flex justify-content-between">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
     <div class="d-flex">
-      <h3>Attendance Statistics</h3>
+      <h3 class="mb-0">Attendance Statistics</h3>
     </div>
     <div>
       <DxCheckBox

@@ -12,7 +12,7 @@ const columns = dataAttendingsColumns(meets, props.dataset.divisionsEndpoint!);
 
 <template>
   <h3>
-    Attending of people by groups (prefiltered by assembly, but data managers need to see all instead) This UI is pretty for read but bad for editing
+    Attendings by Group (Read-Only View)
   </h3>
   <AttendingsPage
     :endpoint="props.dataset.attendingsEndpoint!"

@@ -1,22 +1,22 @@
 <template>
   <div class="container">
     <h3>
-      Activity participation grouped by family -- Printing Configuration
+      Activity participation grouped by family — Printing Configuration
     </h3>
 
-    <h4>
+    <p class="text-muted mb-1">
       After clicking "Generate report for print" button, you can click members for pausing participations and print.
-    </h4>
-    <h4>
+    </p>
+    <p class="text-muted mb-3">
       After clicking "Generate envelopes for print" button, you can click members links or print.
-    </h4>
+    </p>
 
     <form
       id="attendingmeet-print-configuration"
       name="attendingmeetPrintConfigurationForm"
       :action="dataset.pdfUrl"
     >
-      <DxForm ref="formRef" :items="items" @content-ready="loadOptions" />
+      <DxForm ref="formRef" label-location="top" :items="items" @content-ready="loadOptions" />
     </form>
     <br />
     <!-- Bound, so that Vite leaves Django's static file alone. -->

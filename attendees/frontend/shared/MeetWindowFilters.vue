@@ -85,7 +85,10 @@ const meetsDataSource = new DataSource({
         group.items.forEach((meet: Meet) => meetsBySlug.set(meet.slug, meet)),
       );
       // Select the remembered meets again, once the box has the new list.
-      setTimeout(() => meetsBox?.option('value', stored('selectedMeetSlugs') || []));
+      const remembered = stored('selectedMeetSlugs');
+      if (Array.isArray(remembered) && remembered.length > 0) {
+        setTimeout(() => meetsBox?.option('value', remembered));
+      }
       return result.data;
     },
   }),
@@ -114,7 +117,7 @@ const onTillChanged = (e: any) => {
 const onMeetsChanged = (e: any) => {
   meets = e.value || [];
   store('selectedMeetSlugs', e.value);
-  validate();
+  if (e.event || meets.length > 0) validate();
   ruleCount.value = 0;
   meetsHelpText.value = props.meetsHelp;
   const meet = meets.length === 1 ? meetsBySlug.get(meets[0]) : undefined;
@@ -184,7 +187,7 @@ defineExpose({
 <template>
   <form class="filters-dxform meet-window-filters" @submit.prevent>
     <div class="row">
-      <div class="col-3 filter-from">
+      <div class="col-12 col-sm-6 col-lg-3 filter-from">
         <label class="dx-field-item-label-text">From (mm/dd/yyyy):</label>
         <DxDateBox
           v-model:value="from"
@@ -196,7 +199,7 @@ defineExpose({
         </DxDateBox>
         <div class="dx-field-item-help-text">{{ fromHelp }}</div>
       </div>
-      <div class="col-3 filter-till">
+      <div class="col-12 col-sm-6 col-lg-3 filter-till">
         <label class="dx-field-item-label-text">{{ tillLabel }}:</label>
         <DxDateBox
           v-model:value="till"
@@ -208,7 +211,7 @@ defineExpose({
         </DxDateBox>
         <div class="dx-field-item-help-text">{{ tillHelp }}</div>
       </div>
-      <div class="col-5 selected-meets">
+      <div class="col-12 col-md-9 col-lg-5 selected-meets">
         <label class="dx-field-item-label-text">
           Select activities(meets):<span class="dx-field-item-required-mark">&nbsp;*</span>
         </label>
@@ -231,7 +234,7 @@ defineExpose({
         </DxTagBox>
         <div class="dx-field-item-help-text">{{ meetsHelpText }}</div>
       </div>
-      <div class="col-1 duration">
+      <div class="col-12 col-md-3 col-lg-1 duration">
         <label class="dx-field-item-label-text">duration:</label>
         <div v-show="durationVisible">
           <DxTextBox v-model:value="duration" :disabled="durationDisabled" />
@@ -253,8 +256,13 @@ defineExpose({
   font-size: 12px;
 }
 .meet-window-filters .row {
-  --bs-gutter-x: 30px;
+  --bs-gutter-x: 16px;
   row-gap: 10px;
+}
+@media (min-width: 992px) {
+  .meet-window-filters .row {
+    --bs-gutter-x: 30px;
+  }
 }
 .meet-window-filters label {
   display: block;

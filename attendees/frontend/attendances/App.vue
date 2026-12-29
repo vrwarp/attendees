@@ -226,9 +226,9 @@ onMounted(() => {
 
 <template>
   <div class="attendance-container">
-    <div class="d-flex justify-content-between">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
       <div class="d-flex">
-        <h3>All Attendances</h3>
+        <h3 class="mb-0">All Attendances</h3>
       </div>
       <div>
         <DxCheckBox
@@ -245,8 +245,7 @@ onMounted(() => {
           switched-off-text="Editing disabled"
           switched-on-text="Editing enabled"
           hint="Toggle Editing mode"
-          width="18%"
-          height="110%"
+          :width="155"
           :on-value-changed="onEditingChanged"
         />
         <div class="d-flex">
@@ -254,7 +253,6 @@ onMounted(() => {
             id="generate-attendances"
             :disabled="generateDisabled"
             text="Generate Attendances & Gatherings"
-            height="1.5rem"
             hint="Generate gatherings from existing event schedule and attendances based on attendingmeet. Disabled when multiple meets selected, &quot;Till&quot; empty or not all characters selected."
             :on-click="generate"
           />

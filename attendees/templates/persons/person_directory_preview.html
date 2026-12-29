@@ -1,1 +1,6 @@
-{% include 'persons/_directory_families.html' with link=True %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/directory.css' %}">
+<div class="family-directory-preview" style="font-family: system-ui, -apple-system, sans-serif; padding: 1rem;">
+  {% include 'persons/_directory_families.html' with link=True %}
+</div>
+

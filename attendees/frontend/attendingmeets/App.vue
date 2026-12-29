@@ -1,8 +1,8 @@
 <!-- "Attending Meet list": who is enrolled in which activity (/persons/attendingmeets/). -->
 <template>
-  <div class="d-flex justify-content-between">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
     <div class="d-flex">
-      <h3>Attending Meet list</h3>
+      <h3 class="mb-0">Attending Meet list</h3>
     </div>
     <div>
       <DxCheckBox
@@ -20,16 +20,14 @@
         switched-off-text="Editing disabled"
         switched-on-text="Editing enabled"
         hint="Toggle Editing mode"
-        width="18%"
-        height="110%"
+        :width="155"
         @value-changed="onEditSwitch"
       />
       <div class="d-flex">
         <a
           target="_blank"
-          style="padding: 5px; text-decoration: none; height: 1.6rem;"
           role="button"
-          class="btn btn-sm add-attendee"
+          class="btn btn-sm add-attendee text-nowrap"
           :class="attendeeHref ? 'btn-outline-success' : 'btn-outline-secondary'"
           :href="attendeeHref"
           title="add a new attendee without assigning families in a new tab"

@@ -47,3 +47,54 @@ div.dx-fileuploader-input-label {
 #timeline .dx-scheduler-timeline .dx-scheduler-header-panel-cell, .dx-scheduler-timeline .dx-scheduler-date-table-cell {
   width: 150px;
 }  /* https://supportcenter.devexpress.com/ticket/details/t581869 */
+
+/* Stage 1: WCAG AA contrast fix for cyan text-info links on light surfaces (6.8:1+) */
+a.text-info,
+.dx-datagrid a.text-info {
+  color: #1E5F74 !important;
+}
+a.text-info:hover,
+a.text-info:focus-visible,
+.dx-datagrid a.text-info:hover,
+.dx-datagrid a.text-info:focus-visible {
+  color: #144454 !important;
+}
+
+/* Stage 1: Prevent horizontal overflow on Attendee detail & family tables at tablet/mobile widths */
+.datagrid-attendee-update {
+  max-width: 100%;
+  overflow-x: clip;
+}
+.datagrid-attendee-update .dx-form,
+.datagrid-attendee-update .dx-datagrid,
+.datagrid-attendee-update .dx-box-item-content,
+.datagrid-attendee-update .dx-field-item-content {
+  min-width: 0;
+  max-width: 100%;
+}
+.datagrid-attendee-update .dx-buttongroup,
+.datagrid-attendee-update .dx-toolbar-items-container {
+  flex-wrap: wrap;
+}
+.attendee-page-header .nav-buttons {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.attendee-page-header .form-actions {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.attendee-page-header .form-actions .btn {
+  white-space: nowrap;
+}
+@media (max-width: 991.98px) {
+  .datagrid-attendee-update .dx-layout-manager .dx-box-flex {
+    flex-wrap: wrap !important;
+  }
+  .datagrid-attendee-update .dx-button .dx-button-text {
+    white-space: nowrap;
+  }
+}
+
