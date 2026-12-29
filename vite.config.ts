@@ -31,6 +31,14 @@ export default defineConfig({
   // Relative, so fonts referenced from the CSS also resolve when the site lives under a path prefix.
   base: './',
   plugins: [vue(), eliminateUnloadPlugin()],
+  css: {
+    preprocessorOptions: {
+      scss: {
+        api: 'modern-compiler',
+        silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'mixed-decls'],
+      },
+    },
+  },
   resolve: {
     alias: {
       vue: 'vue/dist/vue.esm-bundler.js',

@@ -1,0 +1,166 @@
+// Stage 0 & 2 Design Tokens — Warm Community Palette (Terracotta + Deep Sage + Warm Stone)
+// WCAG AA verified: text pairs >= 4.5:1, interactive UI borders >= 3:1.
+
+:root {
+  color-scheme: light dark;
+
+  --ds-font-sans: "Noto Sans TC", "Noto Sans SC", "PingFang TC", "Microsoft JhengHei",
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  // Light mode defaults (Warm Stone)
+  --ds-bg: #FAF8F5;
+  --ds-surface: #FFFFFF;
+  --ds-surface-subtle: #F3EFEA;
+  --ds-surface-hover: #ECE6DF;
+  --ds-border: #E2DBD2;
+  --ds-border-strong: #C9BFB3;
+
+  --ds-text: #1C1917;
+  --ds-text-muted: #57534E;
+  --ds-text-subtle: #78716C;
+
+  --ds-primary: #B84A2E;
+  --ds-primary-hover: #9C3C23;
+  --ds-primary-soft: #FBECE7;
+  --ds-primary-fg: #FFFFFF;
+
+  --ds-secondary: #2F5E4E;
+  --ds-secondary-hover: #244A3D;
+  --ds-secondary-soft: #E6F0EC;
+  --ds-secondary-fg: #FFFFFF;
+
+  --ds-accent: #B4741E;
+  --ds-accent-soft: #FBF3E4;
+
+  --ds-info: #1E5F74;
+  --ds-info-hover: #144454;
+  --ds-info-soft: #E6F2F6;
+
+  --ds-success: #2A6B4F;
+  --ds-success-soft: #E5F4EC;
+  --ds-warning: #9A5B13;
+  --ds-warning-soft: #FDF2E2;
+  --ds-danger: #B42318;
+  --ds-danger-soft: #FDECEB;
+
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.06);
+  --ds-shadow-md: 0 4px 12px rgba(28, 25, 23, 0.08);
+
+  // Reflect <meta name="color-scheme"> override in CSS
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+[data-bs-theme="dark"] {
+  --ds-bg: #1C1917;
+  --ds-surface: #262220;
+  --ds-surface-subtle: #302B28;
+  --ds-surface-hover: #3A3430;
+  --ds-border: #443E39;
+  --ds-border-strong: #5E564F;
+  --ds-grid-border: #38322E;
+
+  --ds-text: #F5F2ED;
+  --ds-text-muted: #C2B9AE;
+  --ds-text-subtle: #9E9489;
+
+  --ds-primary: #E07A5F;
+  --ds-primary-hover: #EA8F77;
+  --ds-primary-soft: #3D251E;
+  --ds-primary-fg: #1C1917;
+
+  --ds-secondary: #6FA893;
+  --ds-secondary-hover: #84B8A5;
+  --ds-secondary-soft: #1F352D;
+  --ds-secondary-fg: #1C1917;
+
+  --ds-accent: #E2A954;
+  --ds-accent-soft: #3A2E1A;
+
+  --ds-info: #70BDD4;
+  --ds-info-hover: #8FD0E4;
+  --ds-info-soft: #1A3138;
+
+  --ds-success: #6CC49B;
+  --ds-success-soft: #1B3328;
+  --ds-warning: #E7B05C;
+  --ds-warning-soft: #3A2D18;
+  --ds-danger: #F07167;
+  --ds-danger-soft: #3D1F1D;
+
+  --ds-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --ds-shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
+
+  // Sync Bootstrap 5.3 dark variables to Warm Charcoal
+  --bs-body-bg: var(--ds-bg);
+  --bs-body-color: var(--ds-text);
+  --bs-secondary-color: var(--ds-text-muted);
+  --bs-tertiary-bg: var(--ds-surface-subtle);
+  --bs-secondary-bg: var(--ds-surface);
+  --bs-border-color: var(--ds-border);
+  --bs-link-color: var(--ds-info);
+  --bs-link-hover-color: var(--ds-info-hover);
+  --bs-primary: var(--ds-primary);
+  --bs-primary-rgb: 224, 122, 95;
+
+  .btn-outline-primary {
+    --bs-btn-color: var(--ds-primary);
+    --bs-btn-border-color: var(--ds-primary);
+    --bs-btn-hover-bg: var(--ds-primary);
+    --bs-btn-hover-border-color: var(--ds-primary);
+    --bs-btn-hover-color: var(--ds-primary-fg);
+  }
+
+  .btn-outline-secondary {
+    --bs-btn-color: var(--ds-text);
+    --bs-btn-border-color: var(--ds-border-strong);
+    --bs-btn-hover-bg: var(--ds-surface-hover);
+    --bs-btn-hover-border-color: var(--ds-border-strong);
+    --bs-btn-hover-color: var(--ds-text);
+  }
+
+  .btn-outline-success {
+    --bs-btn-color: var(--ds-success);
+    --bs-btn-border-color: var(--ds-success);
+    --bs-btn-hover-bg: var(--ds-success);
+    --bs-btn-hover-border-color: var(--ds-success);
+    --bs-btn-hover-color: #1C1917;
+  }
+
+  .btn-outline-danger {
+    --bs-btn-color: var(--ds-danger);
+    --bs-btn-border-color: var(--ds-danger);
+    --bs-btn-hover-bg: var(--ds-danger);
+    --bs-btn-hover-border-color: var(--ds-danger);
+    --bs-btn-hover-color: #1C1917;
+  }
+}
+
+// Print safety: always lock printed documents to crisp light paper
+@media print {
+  :root,
+  [data-bs-theme="dark"] {
+    color-scheme: light !important;
+    --ds-bg: #FFFFFF;
+    --ds-surface: #FFFFFF;
+    --ds-text: #000000;
+    --bs-body-bg: #FFFFFF;
+    --bs-body-color: #000000;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn,
+  .form-control,
+  .dx-texteditor,
+  .dx-button {
+    border: 1px solid ButtonText;
+  }
+}

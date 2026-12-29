@@ -48,16 +48,16 @@ div.dx-fileuploader-input-label {
   width: 150px;
 }  /* https://supportcenter.devexpress.com/ticket/details/t581869 */
 
-/* Stage 1: WCAG AA contrast fix for cyan text-info links on light surfaces (6.8:1+) */
+/* Stage 1/2: WCAG AA contrast fix for cyan text-info links (adapts to Light & Dark mode) */
 a.text-info,
 .dx-datagrid a.text-info {
-  color: #1E5F74 !important;
+  color: var(--ds-info, #1E5F74) !important;
 }
 a.text-info:hover,
 a.text-info:focus-visible,
 .dx-datagrid a.text-info:hover,
 .dx-datagrid a.text-info:focus-visible {
-  color: #144454 !important;
+  color: var(--ds-info-hover, #144454) !important;
 }
 
 /* Stage 1: Prevent horizontal overflow on Attendee detail & family tables at tablet/mobile widths */

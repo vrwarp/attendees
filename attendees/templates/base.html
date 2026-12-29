@@ -12,6 +12,22 @@
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" href="{% static 'images/favicons/favicon.ico' %}">
 
+    <meta name="color-scheme" content="light dark">
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem('color-scheme');
+          var m = document.querySelector('meta[name="color-scheme"]');
+          if (m) m.content = (s === 'light' || s === 'dark') ? s : 'light dark';
+          var d = (s === 'dark') || (!s && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.setAttribute('data-bs-theme', d ? 'dark' : 'light');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+
     {% if settings.SENTRY_FRONTEND_LIB %}
     <!-- Sentry JavaScript SDK -->
     <script
@@ -21,29 +37,19 @@
     {% endif %}
 
     {% block css %}
-    <!-- Latest compiled and minified Bootstrap CSS -->
+    <!-- Compiled Bootstrap 5.3 + Warm Community Design Tokens + DevExtreme Theme -->
+    <link rel="stylesheet" href="{% static 'css/bundles/app.bundle.css' %}">
+    {% block bundle_css %}
+    {% endblock bundle_css %}
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css"
-          integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
-          crossorigin="anonymous"
-          referrerpolicy="no-referrer" />
-
-    <!-- Your stuff: Third-party CSS libraries go here -->
+    <!-- Project-specific CSS overrides -->
     {% compress css %}
-    <!-- This file stores project-specific CSS, don't do preload/onload trick or it won't load when debug is False -->
-
     <link rel="stylesheet"
           href="{% static 'css/project.css' %}">
 
     {% block extra_css %}
     {% endblock extra_css%}
-
     {% endcompress css %}
-
-    <link rel="stylesheet" href="{% static 'css/bundles/app.bundle.css' %}">
-    {% block bundle_css %}
-    {% endblock bundle_css %}
     {% endblock css%}
     <!-- Le javascript
     ================================================== -->
@@ -171,6 +177,16 @@
                 </li>
               {% endif %}
             </ul>
+            <div class="ms-md-auto mt-2 mt-md-0 d-flex align-items-center">
+              <button id="ds-theme-toggle"
+                      type="button"
+                      class="ds-theme-toggle"
+                      aria-label="Switch color theme"
+                      aria-pressed="false">
+                <span data-theme-icon aria-hidden="true">☾</span>
+                <span data-theme-label>Dark</span>
+              </button>
+            </div>
           </div>
         </div>
       </nav>

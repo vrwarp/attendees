@@ -34,3 +34,110 @@
   max-width: 100%;
 }
 
+/* Stage 2: Warm Community Theme for Stock Django 4.2 Admin (Light + Dark) */
+:root {
+  --font-family-primary: "Noto Sans TC", "Noto Sans SC", "PingFang TC", "Microsoft JhengHei",
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --primary: #2F5E4E;
+  --secondary: #244A3D;
+  --accent: #F4C4A8;
+  --primary-fg: #FFFFFF;
+
+  --body-fg: #1C1917;
+  --body-bg: #FAF8F5;
+  --body-quiet-color: #57534E;
+  --body-loud-color: #1C1917;
+
+  --header-color: #FAF8F5;
+  --header-branding-color: #F4C4A8;
+  --header-bg: #2F4F44;
+  --header-link-color: #FAF8F5;
+
+  --breadcrumbs-fg: #E6F0EC;
+  --breadcrumbs-link-fg: #FFFFFF;
+  --breadcrumbs-bg: #244A3D;
+
+  --link-fg: #1E5F74;
+  --link-hover-color: #144454;
+  --link-selected-fg: #B84A2E;
+
+  --hairline-color: #E2DBD2;
+  --border-color: #C9BFB3;
+  --darkened-bg: #F3EFEA;
+  --selected-bg: #FBECE7;
+  --selected-row: #FBECE7;
+
+  --button-fg: #FFFFFF;
+  --button-bg: #2F5E4E;
+  --button-hover-bg: #244A3D;
+  --default-button-bg: #B84A2E;
+  --default-button-hover-bg: #9C3C23;
+  --delete-button-bg: #B42318;
+  --delete-button-hover-bg: #911B12;
+}
+
+html[data-theme="dark"] {
+  --primary: #2F5E4E;
+  --secondary: #244A3D;
+  --accent: #E07A5F;
+  --primary-fg: #FAF8F5;
+
+  --body-fg: #F5F2ED;
+  --body-bg: #1C1917;
+  --body-quiet-color: #C2B9AE;
+  --body-loud-color: #FFFFFF;
+
+  --header-color: #F5F2ED;
+  --header-branding-color: #E07A5F;
+  --header-bg: #263A33;
+  --header-link-color: #F5F2ED;
+
+  --breadcrumbs-fg: #C2B9AE;
+  --breadcrumbs-link-fg: #F5F2ED;
+  --breadcrumbs-bg: #302B28;
+
+  --link-fg: #70BDD4;
+  --link-hover-color: #8FD0E4;
+  --link-selected-fg: #E07A5F;
+
+  --hairline-color: #443E39;
+  --border-color: #5E564F;
+  --darkened-bg: #262220;
+  --selected-bg: #3D251E;
+  --selected-row: #3D251E;
+
+  --button-fg: #1C1917;
+  --button-bg: #6FA893;
+  --button-hover-bg: #84B8A5;
+  --default-button-bg: #E07A5F;
+  --default-button-hover-bg: #EA8F77;
+  --delete-button-bg: #F07167;
+  --delete-button-hover-bg: #F48C84;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="auto"] {
+    --primary: #2F5E4E;
+    --secondary: #244A3D;
+    --primary-fg: #FAF8F5;
+    --accent: #E07A5F;
+    --body-fg: #F5F2ED;
+    --body-bg: #1C1917;
+    --body-quiet-color: #C2B9AE;
+    --header-bg: #263A33;
+    --header-branding-color: #E07A5F;
+    --breadcrumbs-bg: #302B28;
+    --link-fg: #70BDD4;
+    --hairline-color: #443E39;
+    --border-color: #5E564F;
+    --darkened-bg: #262220;
+    --selected-bg: #3D251E;
+    --default-button-bg: #E07A5F;
+  }
+}
+
+body, input, textarea, select, button {
+  font-family: var(--font-family-primary);
+}
+
+
