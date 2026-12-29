@@ -1,30 +1,42 @@
 <template>
-  <div class="container">
-    <h3>
+  <div class="ds-readable-page">
+    <h1 class="h3 mb-3">
       Activity participation grouped by family — Printing Configuration
-    </h3>
+    </h1>
 
-    <p class="text-muted mb-1">
-      After clicking "Generate report for print" button, you can click members for pausing participations and print.
-    </p>
-    <p class="text-muted mb-3">
-      After clicking "Generate envelopes for print" button, you can click members links or print.
-    </p>
+    <details class="card p-3 mb-3" style="background: var(--ds-surface-subtle);">
+      <summary class="fw-semibold" style="cursor: pointer; font-size: 0.9rem;">
+        How printing works (reports &amp; envelopes)
+      </summary>
+      <div class="mt-2 small text-muted">
+        <p class="mb-2">
+          After clicking "Generate report for print", you can click members to pause participations before printing.
+        </p>
+        <p class="mb-0">
+          After clicking "Generate envelopes for print", you can click member links or print directly.
+        </p>
+      </div>
+    </details>
 
-    <form
-      id="attendingmeet-print-configuration"
-      name="attendingmeetPrintConfigurationForm"
-      :action="dataset.pdfUrl"
-    >
-      <DxForm ref="formRef" label-location="top" :items="items" @content-ready="loadOptions" />
-    </form>
-    <br />
-    <!-- Bound, so that Vite leaves Django's static file alone. -->
-    <img :src="envelopePicture" width="90%" />
-    <div class="spinner-border" :class="{ 'd-none': !submitting }" role="status">
-      <span class="sr-only">
-        Loading...
-      </span>
+    <div class="card p-3 p-md-4 mb-3">
+      <form
+        id="attendingmeet-print-configuration"
+        name="attendingmeetPrintConfigurationForm"
+        :action="dataset.pdfUrl"
+      >
+        <DxForm ref="formRef" label-location="top" :items="items" @content-ready="loadOptions" />
+      </form>
+      <div class="spinner-border mt-3" :class="{ 'd-none': !submitting }" role="status">
+        <span class="visually-hidden">
+          Loading...
+        </span>
+      </div>
+    </div>
+
+    <div class="card p-3">
+      <div class="small fw-semibold text-muted mb-2">Envelope layout reference</div>
+      <!-- Bound, so that Vite leaves Django's static file alone. -->
+      <img :src="envelopePicture" class="img-fluid rounded" alt="Envelope layout diagram" />
     </div>
   </div>
 </template>

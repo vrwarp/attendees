@@ -1,27 +1,105 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block content %}
-  <h4>
-    Please log out when finished!
-  </h4>
-  <p>
-    This server loads test data on {{repo_version}}. If you would like to access the real data,
-    please contact the administrators for the server address with the real data.
-  </p>
-  <p>
-    This system is for the use of authorized users only.
-    Individuals using this computer system without authority, or in
-    excess of their authority, are subject to having all of their
-    activities on this system monitored and recorded by system
-    personnel.
+<div class="ds-readable-page">
+  {% if request.user.is_authenticated %}
+    <div class="card p-4 mb-4">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <span class="badge rounded-pill mb-2" style="background: var(--ds-primary-soft); color: var(--ds-primary);">
+            {{ user_organization_name }}
+          </span>
+          <h1 class="h3 mb-1">Welcome back, {{ request.user.name|default:request.user.username }}</h1>
+          <p class="text-muted mb-0">Choose a workspace below to get started. Please remember to sign out when finished.</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'persons:attendee_update_self' %}">
+          <span class="fas fa-user me-1" aria-hidden="true"></span> My Profile &amp; Family
+        </a>
+      </div>
+    </div>
 
-    In the course of monitoring individuals improperly using this
-    system, or in the course of system maintenance, the activities
-    of authorized users may also be monitored.
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="{% url 'occasions:roster_list_view' %}" class="card ds-dashboard-card p-3 h-100 text-decoration-none">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="fas fa-clipboard-check" style="color: var(--ds-primary);" aria-hidden="true"></span>
+            <h2 class="h6 mb-0">Roll Call 點名單</h2>
+          </div>
+          <p class="small text-muted mb-0">Check in attendees and record attendance for gatherings.</p>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="{% url 'persons:attendees_list_view' %}" class="card ds-dashboard-card p-3 h-100 text-decoration-none">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="fas fa-users" style="color: var(--ds-secondary);" aria-hidden="true"></span>
+            <h2 class="h6 mb-0">Attendees 會眾名單</h2>
+          </div>
+          <p class="small text-muted mb-0">Browse, search, and update congregation records and activities.</p>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="{% url 'occasions:calendars_list_view' %}" class="card ds-dashboard-card p-3 h-100 text-decoration-none">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="fas fa-calendar-alt" style="color: var(--ds-info);" aria-hidden="true"></span>
+            <h2 class="h6 mb-0">Calendar 行事曆</h2>
+          </div>
+          <p class="small text-muted mb-0">View upcoming services, fellowships, and room schedules.</p>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="{% url 'occasions:datagrid_user_organization_attendances' %}" class="card ds-dashboard-card p-3 h-100 text-decoration-none">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="fas fa-history" style="color: var(--ds-accent);" aria-hidden="true"></span>
+            <h2 class="h6 mb-0">My Attendances 出席紀錄</h2>
+          </div>
+          <p class="small text-muted mb-0">Review your personal and household attendance history.</p>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="{% url 'occasions:gatherings_list_view' %}" class="card ds-dashboard-card p-3 h-100 text-decoration-none">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="fas fa-layer-group" style="color: var(--ds-secondary);" aria-hidden="true"></span>
+            <h2 class="h6 mb-0">Gatherings 聚會</h2>
+          </div>
+          <p class="small text-muted mb-0">Manage gathering schedules and generate upcoming sessions.</p>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="{% url 'persons:directory_print_configuration_view' %}" class="card ds-dashboard-card p-3 h-100 text-decoration-none">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="fas fa-print" style="color: var(--ds-primary);" aria-hidden="true"></span>
+            <h2 class="h6 mb-0">Print Directory 通訊錄</h2>
+          </div>
+          <p class="small text-muted mb-0">Configure and export paginated household directories and envelopes.</p>
+        </a>
+      </div>
+    </div>
+  {% else %}
+    <div class="card p-4 p-md-5 mb-4 text-center">
+      <h1 class="h2 mb-2">{{ user_organization_name }}</h1>
+      <p class="text-muted mb-4">Congregation directory, attendance, and fellowship management.</p>
+      <div class="d-flex justify-content-center gap-2">
+        <a class="btn btn-primary px-4" href="{% url 'account_login' %}">{% translate "Sign In" %}</a>
+        <a class="btn btn-outline-secondary px-4" href="{% url 'about' %}">About</a>
+      </div>
+    </div>
+  {% endif %}
 
-    Anyone using this system expressly consents to such monitoring
-    and is advised that if such monitoring reveals possible
-    evidence of criminal activity, system personnel may provide the
-    evidence of such monitoring to law enforcement officials.
-  </p>
+  <div class="card p-3" style="background: var(--ds-surface-subtle);">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+      <span class="small fw-semibold">Authorized Use Notice · Please log out when finished!</span>
+      <span class="badge font-monospace border" style="background: var(--ds-surface); color: var(--ds-text-muted); border-color: var(--ds-border) !important;">{{ repo_version }}</span>
+    </div>
+    <p class="small text-muted mb-1">
+      This server loads test data. If you would like to access the real data,
+      please contact the administrators for the server address with the real data.
+    </p>
+    <p class="small text-muted mb-0">
+      This system is for the use of authorized users only. Individuals using this computer system without authority,
+      or in excess of their authority, are subject to having all of their activities monitored and recorded by system
+      personnel. Anyone using this system expressly consents to such monitoring.
+    </p>
+  </div>
+</div>
 {% endblock content %}

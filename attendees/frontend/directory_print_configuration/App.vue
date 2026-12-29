@@ -1,26 +1,34 @@
 <template>
-  <div class="container">
-    <h3>
+  <div class="ds-readable-page">
+    <h1 class="h3 mb-3">
       Directory Print Configuration
-    </h3>
+    </h1>
 
-    <h5>
-      Once people joined the directory meet, showing up publicly in the directory can be configured from both family and individual levels. Here're steps to control (order matters):
-    </h5>
-    <ol>
-      <li>
-        Visit the family and ensure the "Print in directory?" checkbox status. Please always set family level first.
-      </li>
-      <li>
-        If a family member want to opt-out from the directory completely, expire his/her directory participation in "Usually joins" table in the bottom (set the "finish" as today, not delete).
-      </li>
-      <li>
-        If an individual belongs to multiple families and only want to show up in some, set his/her family role to "masked" temporarily.
-      </li>
-    </ol>
-    <p>
-      ps. Currently only supported up to 6 members displayed per family.  The directory only shows phones/emails of parents. For kids-only families please assign 'self' role to the first kid to show its phone/email.
-    </p>
+    <details class="card p-3 mb-3" style="background: var(--ds-surface-subtle);">
+      <summary class="fw-semibold" style="cursor: pointer;">
+        How to control who appears in the printed directory (3 steps)
+      </summary>
+      <div class="mt-2 small text-muted">
+        <p class="mb-2">
+          Once people join the directory meet, visibility can be configured at both family and individual levels (order matters):
+        </p>
+        <ol class="mb-2">
+          <li>
+            Visit the family and ensure the "Print in directory?" checkbox status. Please always set family level first.
+          </li>
+          <li>
+            If a family member wants to opt-out completely, expire their directory participation in "Usually joins" (set "finish" to today, do not delete).
+          </li>
+          <li>
+            If an individual belongs to multiple families and should only appear in some, set their family role to "masked" temporarily.
+          </li>
+        </ol>
+        <p class="mb-0">
+          Note: Up to 6 members are displayed per family. Only parents' phones/emails are shown (for kids-only families, assign the 'self' role to the first child).
+        </p>
+      </div>
+    </details>
+    <div class="card p-4">
     <form
       v-if="dataset.canPrint === 'true'"
       id="directory-print-configuration"
@@ -140,6 +148,7 @@
     <h2 v-else>
       Your organization infos settings didn't configure organization_direct_meet, can't print directory!
     </h2>
+    </div>
   </div>
 </template>
 

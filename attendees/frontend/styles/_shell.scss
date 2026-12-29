@@ -598,6 +598,25 @@ html {
   }
 }
 
+// Stage 4: Dashboard cards & Sticky Attendee Hub header
+.ds-dashboard-card {
+  color: var(--ds-text);
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ds-dashboard-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ds-primary);
+  box-shadow: var(--ds-shadow-md);
+  color: var(--ds-text);
+}
+
+.ds-attendee-hub-header {
+  position: sticky;
+  top: 64px;
+  z-index: 20;
+}
+
 // Print hides shell chrome cleanly
 @media print {
   .ds-topbar,
