@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Attendees32 — Interactive UI Revamp Mockup (Stages 0–4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="light"] {
+      --ds-font: "Noto Sans TC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ds-bg: #FAF8F5;
+      --ds-surface: #FFFFFF;
+      --ds-surface-subtle: #F3EFEA;
+      --ds-surface-hover: #ECE6DF;
+      --ds-border: #E2DBD2;
+      --ds-border-strong: #C9BFB3;
+      --ds-grid-border: #E2DBD2;
+      --ds-text: #1C1917;
+      --ds-text-muted: #57534E;
+      --ds-text-subtle: #78716C;
+      --ds-primary: #B84A2E;
+      --ds-primary-hover: #9C3C23;
+      --ds-primary-soft: #FBECE7;
+      --ds-primary-fg: #FFFFFF;
+      --ds-secondary: #2F5E4E;
+      --ds-secondary-soft: #E6F0EC;
+      --ds-secondary-fg: #FFFFFF;
+      --ds-info: #1E5F74;
+      --ds-info-soft: #E6F2F6;
+      --ds-success: #2A6B4F;
+      --ds-success-soft: #E5F4EC;
+      --ds-warning: #9A5B13;
+      --ds-warning-soft: #FDF2E2;
+      --ds-danger: #B42318;
+      --ds-danger-soft: #FDECEB;
+      --ds-shadow-sm: 0 1px 2px rgba(28,25,23,0.06);
+      --ds-shadow-md: 0 6px 18px rgba(28,25,23,0.08);
+    }
+    [data-theme="dark"] {
+      --ds-bg: #1C1917;
+      --ds-surface: #262220;
+      --ds-surface-subtle: #302B28;
+      --ds-surface-hover: #3A3430;
+      --ds-border: #443E39;
+      --ds-border-strong: #5E564F;
+      --ds-grid-border: #38322E;
+      --ds-text: #F5F2ED;
+      --ds-text-muted: #C2B9AE;
+      --ds-text-subtle: #9E9489;
+      --ds-primary: #E07A5F;
+      --ds-primary-hover: #EA8F77;
+      --ds-primary-soft: #3D251E;
+      --ds-primary-fg: #1C1917;
+      --ds-secondary: #6FA893;
+      --ds-secondary-soft: #1F352D;
+      --ds-secondary-fg: #1C1917;
+      --ds-info: #70BDD4;
+      --ds-info-soft: #1A3138;
+      --ds-success: #6CC49B;
+      --ds-success-soft: #1B3328;
+      --ds-warning: #E7B05C;
+      --ds-warning-soft: #3A2D18;
+      --ds-danger: #F07167;
+      --ds-danger-soft: #3D1F1D;
+      --ds-shadow-sm: 0 1px 2px rgba(0,0,0,0.35);
+      --ds-shadow-md: 0 8px 24px rgba(0,0,0,0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--ds-font);
+      background: var(--ds-bg);
+      color: var(--ds-text);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Prototype control banner */
+    .proto-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--ds-surface);
+      border-bottom: 1px solid var(--ds-border);
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--ds-shadow-sm);
+    }
+    .proto-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--ds-primary);
+      color: var(--ds-primary-fg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+    .proto-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--ds-secondary-soft);
+      color: var(--ds-secondary);
+    }
+    .proto-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .seg-group {
+      display: inline-flex;
+      background: var(--ds-surface-subtle);
+      border: 1px solid var(--ds-border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ds-text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .seg-btn:hover { color: var(--ds-text); }
+    .seg-btn.active {
+      background: var(--ds-surface);
+      color: var(--ds-primary);
+      box-shadow: var(--ds-shadow-sm);
+    }
+
+    /* Viewport simulator wrapper */
+    .stage-canvas {
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      min-height: calc(100vh - 50px);
+    }
+    .stage-canvas.mode-mobile {
+      padding: 20px 12px 36px;
+      background: var(--ds-surface-subtle);
+    }
+    .app-frame {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--ds-bg);
+      min-height: calc(100vh - 50px);
+      transition: max-width 200ms ease;
+    }
+    .stage-canvas.mode-desktop .app-frame {
+      max-width: 1440px;
+      border-left: 1px solid var(--ds-border);
+      border-right: 1px solid var(--ds-border);
+    }
+    .stage-canvas.mode-ultrawide .app-frame {
+      max-width: 100%;
+    }
+    .stage-canvas.mode-mobile .app-frame {
+      max-width: 390px;
+      min-height: 780px;
+      border: 1px solid var(--ds-border-strong);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--ds-shadow-md);
+      position: relative;
+    }
+
+    /* App Shell */
+    .shell-body {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+    .sidebar {
+      width: 236px;
+      flex-shrink: 0;
+      background: var(--ds-surface-subtle);
+      border-right: 1px solid var(--ds-border);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stage-canvas.mode-mobile .sidebar {
+      display: none;
+    }
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ds-text-subtle);
+      padding: 10px 10px 4px;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--ds-text-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .nav-btn:hover { background: var(--ds-surface-hover); color: var(--ds-text); }
+    .nav-btn.active {
+      background: var(--ds-primary-soft);
+      color: var(--ds-primary);
+      font-weight: 600;
+    }
+    .nav-pill {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--ds-surface);
+      color: var(--ds-text-muted);
+      border: 1px solid var(--ds-border);
+    }
+
+    /* Center Workspace */
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      padding: 20px 24px;
+      overflow-y: auto;
+    }
+    .stage-canvas.mode-mobile .workspace {
+      padding: 14px 12px 76px;
+    }
+
+    /* Right Inspector Pane (Ultrawide 3-Pane!) */
+    .detail-pane {
+      width: 420px;
+      flex-shrink: 0;
+      background: var(--ds-surface);
+      border-left: 1px solid var(--ds-border);
+      padding: 20px;
+      overflow-y: auto;
+      display: none;
+    }
+    .stage-canvas.mode-ultrawide .detail-pane.visible {
+      display: block;
+    }
+    @media (max-width: 1200px) {
+      .stage-canvas.mode-ultrawide .detail-pane.visible {
+        width: 340px;
+      }
+    }
+
+    /* Mobile bottom nav */
+    .mobile-bottom-nav {
+      display: none;
+      position: sticky;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--ds-surface);
+      border-top: 1px solid var(--ds-border);
+      padding: 4px 6px 8px;
+      justify-content: space-around;
+      z-index: 20;
+    }
+    .stage-canvas.mode-mobile .mobile-bottom-nav {
+      display: flex;
+    }
+    .bnav-btn {
+      flex: 1;
+      min-height: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--ds-text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+    .bnav-btn.active { color: var(--ds-primary); }
+
+    /* Shared UI primitives */
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .page-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .page-sub {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--ds-text-muted);
+    }
+    .card {
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--ds-shadow-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--ds-border-strong);
+      background: var(--ds-surface);
+      color: var(--ds-text);
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+    .stage-canvas.mode-mobile .btn,
+    .stage-canvas.mode-mobile .input {
+      min-height: 44px;
+    }
+    .btn:hover { background: var(--ds-surface-hover); }
+    .btn-primary {
+      background: var(--ds-primary);
+      border-color: var(--ds-primary);
+      color: var(--ds-primary-fg);
+    }
+    .btn-primary:hover { background: var(--ds-primary-hover); }
+    .btn-secondary {
+      background: var(--ds-secondary);
+      border-color: var(--ds-secondary);
+      color: var(--ds-secondary-fg);
+    }
+    .btn-outline-success {
+      border-color: var(--ds-success);
+      color: var(--ds-success);
+      background: transparent;
+    }
+    .btn-outline-success:hover { background: var(--ds-success-soft); }
+
+    .input {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--ds-border-strong);
+      background: var(--ds-surface);
+      color: var(--ds-text);
+      width: 100%;
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--ds-primary);
+      box-shadow: 0 0 0 2px var(--ds-primary-soft);
+    }
+
+    /* Dashboard Grid */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .dash-card {
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .dash-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--ds-primary);
+      box-shadow: var(--ds-shadow-md);
+    }
+    .dash-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--ds-primary-soft);
+      color: var(--ds-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .dash-card h3 { margin: 0 0 4px; font-size: 15px; color: var(--ds-text); }
+    .dash-card p { margin: 0; font-size: 13px; color: var(--ds-text-muted); line-height: 1.4; }
+
+    /* DataGrid Table */
+    .grid-wrap {
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--ds-shadow-sm);
+    }
+    .grid-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--ds-grid-border);
+      background: var(--ds-surface);
+    }
+    table.ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    table.ds-table th {
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ds-text);
+      background: var(--ds-surface-subtle);
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--ds-grid-border);
+      white-space: nowrap;
+    }
+    table.ds-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--ds-grid-border);
+      vertical-align: middle;
+    }
+    table.ds-table tbody tr {
+      cursor: pointer;
+      transition: background 100ms ease;
+    }
+    table.ds-table tbody tr:nth-child(even) { background: var(--ds-surface-subtle); }
+    table.ds-table tbody tr:hover { background: var(--ds-surface-hover); }
+    table.ds-table tbody tr.selected { background: var(--ds-primary-soft); }
+    .link-text { color: var(--ds-info); font-weight: 500; text-decoration: none; }
+    .link-text:hover { text-decoration: underline; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .chip-sage { background: var(--ds-secondary-soft); color: var(--ds-secondary); }
+    .chip-success { background: var(--ds-success-soft); color: var(--ds-success); }
+    .chip-warning { background: var(--ds-warning-soft); color: var(--ds-warning); }
+    .chip-danger { background: var(--ds-danger-soft); color: var(--ds-danger); }
+    .chip-info { background: var(--ds-info-soft); color: var(--ds-info); }
+
+    /* Detail Pane */
+    .avatar-lg {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--ds-primary-soft);
+      color: var(--ds-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .detail-field {
+      margin-bottom: 12px;
+    }
+    .detail-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ds-text-muted);
+      margin-bottom: 4px;
+    }
+    .detail-divider {
+      height: 1px;
+      background: var(--ds-border);
+      margin: 16px 0;
+    }
+
+    /* Roll Call Row */
+    .roll-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--ds-grid-border);
+    }
+    .roll-row:last-child { border-bottom: 0; }
+    .roll-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .roll-pill {
+      min-height: 36px;
+      min-width: 72px;
+      border-radius: 8px;
+      border: 1px solid var(--ds-border-strong);
+      background: var(--ds-surface);
+      color: var(--ds-text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+    .stage-canvas.mode-mobile .roll-pill { min-height: 44px; }
+    .roll-pill.present-on {
+      background: var(--ds-success);
+      border-color: var(--ds-success);
+      color: #FFFFFF;
+    }
+    .roll-pill.absent-on {
+      background: var(--ds-danger);
+      border-color: var(--ds-danger);
+      color: #FFFFFF;
+    }
+
+    /* Stage Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .gallery-card {
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .gallery-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-bottom: 1px solid var(--ds-border);
+    }
+    .gallery-caption {
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--ds-text-muted);
+      font-weight: 500;
+    }
+
+    /* Django Admin preview */
+    .admin-header {
+      background: #2F4F44;
+      color: #FAF8F5;
+      padding: 12px 16px;
+      border-radius: 10px 10px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    [data-theme="dark"] .admin-header { background: #263A33; }
+    .admin-module-head {
+      background: #2F5E4E;
+      color: #FAF8F5;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hide-mobile { display: table-cell; }
+    .stage-canvas.mode-mobile .hide-mobile { display: none; }
+    .ultrawide-hint {
+      font-size: 12px;
+      color: var(--ds-secondary);
+      background: var(--ds-secondary-soft);
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Prototype Controls Bar -->
+  <header class="proto-bar">
+    <div class="proto-brand">
+      <span class="brand-mark">CF</span>
+      <span id="brandTitle">CFCCH · Attendees32</span>
+      <span class="proto-badge" id="protoBadge">Interactive Mockup</span>
+    </div>
+    <div class="proto-controls">
+      <div class="seg-group" role="group" aria-label="Viewport layout">
+        <button class="seg-btn active" data-layout="ultrawide" onclick="setLayout('ultrawide')" id="btnLayoutUltra">Ultrawide 3-Pane</button>
+        <button class="seg-btn" data-layout="desktop" onclick="setLayout('desktop')" id="btnLayoutDesk">Desktop</button>
+        <button class="seg-btn" data-layout="mobile" onclick="setLayout('mobile')" id="btnLayoutMob">Mobile</button>
+      </div>
+      <div class="seg-group" role="group" aria-label="Language">
+        <button class="seg-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="seg-btn" data-lang="zh-hant" onclick="setLang('zh-hant')">繁體中文</button>
+        <button class="seg-btn" data-lang="zh-hans" onclick="setLang('zh-hans')">简体中文</button>
+      </div>
+      <div class="seg-group" role="group" aria-label="Theme">
+        <button class="seg-btn active" data-theme-btn="light" onclick="setTheme('light')" id="btnLight">☀ Light</button>
+        <button class="seg-btn" data-theme-btn="dark" onclick="setTheme('dark')" id="btnDark">☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="stage-canvas mode-ultrawide" id="stageCanvas">
+    <div class="app-frame">
+      <div class="shell-body">
+        <!-- Left Navigation Sidebar -->
+        <nav class="sidebar" aria-label="Primary navigation">
+          <div class="nav-section-label" data-i18n="nav_workspace">Workspace</div>
+          <button class="nav-btn" data-view="home" onclick="setView('home')">🏠 <span data-i18n="nav_home">Home</span></button>
+          <button class="nav-btn active" data-view="attendees" onclick="setView('attendees')">👥 <span data-i18n="nav_people">Attendees</span> <span class="nav-pill tabular">350</span></button>
+          <button class="nav-btn" data-view="rollcall" onclick="setView('rollcall')">✅ <span data-i18n="nav_rollcall">Roll Call</span></button>
+          <button class="nav-btn" data-view="print" onclick="setView('print')">🖨️ <span data-i18n="nav_print">Print Config</span></button>
+          <button class="nav-btn" data-view="admin" onclick="setView('admin')">⚙️ <span data-i18n="nav_admin">Django Admin</span></button>
+          <div class="nav-section-label" data-i18n="nav_revamp">Revamp Walkthrough</div>
+          <button class="nav-btn" data-view="gallery" onclick="setView('gallery')">🖼️ <span data-i18n="nav_gallery">Stages 0–4 Screenshots</span></button>
+        </nav>
+
+        <!-- Center Main Workspace -->
+        <main class="workspace" id="mainWorkspace"></main>
+
+        <!-- Right Docked Detail Pane (Ultrawide 3-Pane Master-Detail!) -->
+        <aside class="detail-pane visible" id="detailPane" aria-label="Attendee details"></aside>
+      </div>
+
+      <!-- Mobile Bottom Nav -->
+      <div class="mobile-bottom-nav" role="navigation" aria-label="Mobile navigation">
+        <button class="bnav-btn" data-view="home" onclick="setView('home')"><span>🏠</span><span data-i18n="nav_home">Home</span></button>
+        <button class="bnav-btn" data-view="rollcall" onclick="setView('rollcall')"><span>✅</span><span data-i18n="nav_rollcall">Roll Call</span></button>
+        <button class="bnav-btn active" data-view="attendees" onclick="setView('attendees')"><span>👥</span><span data-i18n="nav_people">People</span></button>
+        <button class="bnav-btn" data-view="gallery" onclick="setView('gallery')"><span>🖼️</span><span data-i18n="nav_stages_short">Stages</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      en: {
+        protoBadge: "Interactive Mockup",
+        layoutUltra: "Ultrawide 3-Pane",
+        layoutDesk: "Desktop",
+        layoutMob: "Mobile",
+        light: "☀ Light",
+        dark: "☾ Dark",
+        nav_workspace: "Workspace",
+        nav_home: "Home",
+        nav_people: "Attendees",
+        nav_rollcall: "Roll Call",
+        nav_print: "Print Config",
+        nav_admin: "Django Admin",
+        nav_revamp: "Revamp Walkthrough",
+        nav_gallery: "Stages 0–4 Screenshots",
+        nav_stages_short: "Stages",
+        home_welcome: "Welcome back, Grace",
+        home_sub: "Choose a workflow below or switch language, theme, and viewport layout in the top bar.",
+        home_notice: "Authorized Use Notice: Test congregation dataset (350 members). Switch to Ultrawide 3-Pane on Attendees to preview left-menu + center-list + right-details.",
+        card_rollcall_t: "Take Roll Call",
+        card_rollcall_d: "1-tap attendance check-in with 44×44px mobile touch targets.",
+        card_people_t: "Attendees & Activities",
+        card_people_d: "Search 350 members with Ultrawide 3-pane master–detail inspector.",
+        card_print_t: "Directory & Envelopes",
+        card_print_d: "Guided print configurator with collapsible instructions & light-paper lock.",
+        card_admin_t: "Django Admin Theme",
+        card_admin_d: "Stock Django 4.2 Admin themed via CSS custom properties (Light + Dark).",
+        card_gallery_t: "Stages 0–4 Walkthrough",
+        card_gallery_d: "Inspect real captured screenshots from every PR branch.",
+        att_title: "Attendees & Activities",
+        att_add: "+ Add Attendee",
+        att_search: "Search name, Chinese name, or city...",
+        att_ultra_hint: "Ultrawide 3-Pane Active: Menu on left · List in center · Click any row to inspect details on the right.",
+        col_name: "Full Name",
+        col_div: "Division",
+        col_city: "City",
+        col_phone: "Phone",
+        col_status: "Status",
+        btn_reset: "Reset",
+        btn_export: "Export",
+        btn_columns: "Columns",
+        det_title: "Attendee Details",
+        det_edit: "Editing",
+        det_save: "Save Changes",
+        det_merge: "Merge Record…",
+        det_phone: "Primary Phone",
+        det_email: "Email",
+        det_family: "Household & Family",
+        det_activities: "Enrolled Activities",
+        det_note: "Pastoral Note",
+        rc_title: "Roll Call · Sunday Worship",
+        rc_sub: "Tap Present or Absent — counts update live with 44×44px mobile touch targets.",
+        rc_present: "Present",
+        rc_absent: "Absent",
+        rc_summary: "Checked in",
+        pr_title: "Activity Participation — Print Configuration",
+        pr_guide: "How printing works (reports & envelopes)",
+        pr_guide_body: "1. Select an activity and divisions. 2. Click Generate Report to pause individuals before Ctrl+P / Cmd+P. 3. Print views are always locked to crisp light paper.",
+        pr_activity: "Select an activity (meet)",
+        pr_divisions: "Divisions",
+        pr_gen_report: "Generate Report for Print",
+        pr_gen_env: "Generate Envelopes",
+        adm_title: "Django administration",
+        adm_sub: "Stock Django 4.2 Admin themed purely via CSS variables (7.5:1 WCAG AAA dark-mode headers).",
+        gal_title: "Stage-by-Stage Real Branch Screenshots (34/34 Approved)",
+        gal_sub: "Every image below was captured directly from its corresponding stacked PR branch and signed off by the Visual UX Critic.",
+      },
+      "zh-hant": {
+        protoBadge: "互動設計原型",
+        layoutUltra: "超寬三欄",
+        layoutDesk: "桌面版",
+        layoutMob: "手機版",
+        light: "☀ 淺色",
+        dark: "☾ 深色",
+        nav_workspace: "工作區",
+        nav_home: "首頁",
+        nav_people: "會友與活動",
+        nav_rollcall: "點名單",
+        nav_print: "列印設定",
+        nav_admin: "後台管理",
+        nav_revamp: "改版進度導覽",
+        nav_gallery: "階段 0–4 實拍截圖",
+        nav_stages_short: "截圖",
+        home_welcome: "歡迎回來，陳明恩",
+        home_sub: "請選擇下方常用功能，或在頂部切換語系、深淺主題與超寬三欄版面。",
+        home_notice: "授權使用提示：目前為 350 位會友測試資料。切換至「會友與活動」與「超寬三欄」可即時預覽「左選單＋中列表＋右詳情」。",
+        card_rollcall_t: "主日點名單",
+        card_rollcall_d: "一鍵簽到與點名，符合手機 44×44px 觸控標準。",
+        card_people_t: "會友與活動名冊",
+        card_people_d: "快速搜尋 350 位會友，超寬螢幕支援右側即時詳情面板。",
+        card_print_t: "通訊錄與信封列印",
+        card_print_d: "引導式列印設定與可折疊說明，列印自動鎖定白紙模式。",
+        card_admin_t: "Django 後台主題",
+        card_admin_d: "以純 CSS 變數套用溫暖社群深淺主題，免額外套件。",
+        card_gallery_t: "階段 0–4 實拍截圖",
+        card_gallery_d: "檢視每個 PR 分支的實際渲染畫面與視覺審查結果。",
+        att_title: "會友與活動名冊",
+        att_add: "+ 新增會友",
+        att_search: "搜尋中英文姓名或城市…",
+        att_ultra_hint: "超寬三欄模式：左側導覽選單 · 中央會友列表 · 點擊任一列即可在右側檢視詳細資料。",
+        col_name: "姓名",
+        col_div: "牧區",
+        col_city: "城市",
+        col_phone: "電話",
+        col_status: "狀態",
+        btn_reset: "重設",
+        btn_export: "匯出",
+        btn_columns: "欄位",
+        det_title: "會友詳細資料",
+        det_edit: "編輯模式",
+        det_save: "儲存變更",
+        det_merge: "合併重複資料…",
+        det_phone: "主要電話",
+        det_email: "電子郵件",
+        det_family: "家庭成員",
+        det_activities: "參加活動",
+        det_note: "關懷備註",
+        rc_title: "點名單 · 主日崇拜",
+        rc_sub: "點擊「出席」或「缺席」即時更新統計，按鈕符合 44×44px 手機觸控標準。",
+        rc_present: "出席",
+        rc_absent: "缺席",
+        rc_summary: "已簽到",
+        pr_title: "家庭活動參與 — 列印設定",
+        pr_guide: "列印操作說明（報表與信封）",
+        pr_guide_body: "1. 選擇活動與牧區。2. 點擊產生報表後可暫停個別成員再按 Ctrl+P / Cmd+P 列印。3. 列印檢視永遠鎖定清晰白紙模式。",
+        pr_activity: "選擇活動",
+        pr_divisions: "牧區篩選",
+        pr_gen_report: "產生列印報表",
+        pr_gen_env: "產生列印信封",
+        adm_title: "Django 後台管理",
+        adm_sub: "原廠 Django 4.2 Admin 以純 CSS 變數套用溫暖社群主題（深色標題對比度達 7.5:1）。",
+        gal_title: "各階段分支實拍截圖（34/34 通過審查）",
+        gal_sub: "以下所有圖片皆由對應的 PR 分支直接渲染擷取，並通過視覺 UX 審查。",
+      },
+      "zh-hans": {
+        protoBadge: "交互设计原型",
+        layoutUltra: "超宽三栏",
+        layoutDesk: "桌面版",
+        layoutMob: "手机版",
+        light: "☀ 浅色",
+        dark: "☾ 深色",
+        nav_workspace: "工作区",
+        nav_home: "首页",
+        nav_people: "会友与活动",
+        nav_rollcall: "点名单",
+        nav_print: "打印设置",
+        nav_admin: "后台管理",
+        nav_revamp: "改版进度导览",
+        nav_gallery: "阶段 0–4 实拍截图",
+        nav_stages_short: "截图",
+        home_welcome: "欢迎回来，陈明恩",
+        home_sub: "请选择下方常用功能，或在顶部切换语言、深浅主题与超宽三栏布局。",
+        home_notice: "授权使用提示：当前为 350 位会友测试数据。切换至「会友与活动」与「超宽三栏」可实时预览「左菜单＋中列表＋右详情」。",
+        card_rollcall_t: "主日点名单",
+        card_rollcall_d: "一键签到与点名，符合手机 44×44px 触控标准。",
+        card_people_t: "会友与活动名册",
+        card_people_d: "快速搜索 350 位会友，超宽屏支持右侧实时详情面板。",
+        card_print_t: "通讯录与信封打印",
+        card_print_d: "引导式打印设置与可折叠说明，打印自动锁定白纸模式。",
+        card_admin_t: "Django 后台主题",
+        card_admin_d: "用纯 CSS 变量套用温暖社群深浅主题，无需额外插件。",
+        card_gallery_t: "阶段 0–4 实拍截图",
+        card_gallery_d: "查看每个 PR 分支的实际渲染效果与视觉审查结果。",
+        att_title: "会友与活动名册",
+        att_add: "+ 新增会友",
+        att_search: "搜索中英文姓名或城市…",
+        att_ultra_hint: "超宽三栏模式：左侧导航菜单 · 中央会友列表 · 点击任意一行即可在右侧查看详细资料。",
+        col_name: "姓名",
+        col_div: "牧区",
+        col_city: "城市",
+        col_phone: "电话",
+        col_status: "状态",
+        btn_reset: "重置",
+        btn_export: "导出",
+        btn_columns: "列选择",
+        det_title: "会友详细资料",
+        det_edit: "编辑模式",
+        det_save: "保存更改",
+        det_merge: "合并重复记录…",
+        det_phone: "主要电话",
+        det_email: "电子邮箱",
+        det_family: "家庭成员",
+        det_activities: "参与活动",
+        det_note: "关怀备注",
+        rc_title: "点名单 · 主日崇拜",
+        rc_sub: "点击「出席」或「缺席」实时更新统计，按钮符合 44×44px 手机触控标准。",
+        rc_present: "出席",
+        rc_absent: "缺席",
+        rc_summary: "已签到",
+        pr_title: "家庭活动参与 — 打印设置",
+        pr_guide: "打印操作说明（报表与信封）",
+        pr_guide_body: "1. 选择活动与牧区。2. 点击生成报表后可暂停个别成员再按 Ctrl+P / Cmd+P 打印。3. 打印视图始终锁定清晰白纸模式。",
+        pr_activity: "选择活动",
+        pr_divisions: "牧区筛选",
+        pr_gen_report: "生成打印报表",
+        pr_gen_env: "生成打印信封",
+        adm_title: "Django 后台管理",
+        adm_sub: "原生 Django 4.2 Admin 纯 CSS 变量套用温暖社群主题（深色标题对比度达 7.5:1）。",
+        gal_title: "各阶段分支实拍截图（34/34 通过审查）",
+        gal_sub: "以下所有图片均由对应的 PR 分支直接渲染截取，并通过视觉 UX 审查。",
+      }
+    };
+
+    const ATTENDEES = [
+      { id: 1, name: "Grace Chen 陳明恩", initials: "GC", div: "The Crossing", city: "Hayward", phone: "+1 (510) 555-0004", email: "chen_grace@example.org", status: "present", family: "陳志明家 Chen family (Zhiming, Shufen, Grace)", activities: ["Sunday Worship", "Youth Fellowship", "Directory"], note: "Youth worship team pianist." },
+      { id: 2, name: "Stephen Yeh 葉寶山", initials: "SY", div: "中文部", city: "San Leandro", phone: "+1 (510) 555-0351", email: "gen_134_husband@example.org", status: "present", family: "葉寶山家 Yeh family (Stephen, Vivian)", activities: ["中文主日崇拜", "成人主日學"], note: "Small group host (San Leandro)." },
+      { id: 3, name: "Abigail Tsai 蔡桂枝", initials: "AT", div: "The Crossing", city: "Hayward", phone: "+1 (510) 555-0350", email: "gen_133_wife@example.org", status: "present", family: "蔡家豪家 Tsai family (Joshua, Abigail)", activities: ["Sunday Worship", "Children Ministry"], note: "Volunteer check-in coordinator." },
+      { id: 4, name: "Chloe Cheung 張素貞", initials: "CC", div: "Junior Ministry", city: "Oakland", phone: "+1 (510) 555-0348", email: "gen_132_wife@example.org", status: "absent", family: "張文彬家 Cheung family (Benjamin, Chloe)", activities: ["Junior Ministry", "AWANA"], note: "Family traveling this week." },
+      { id: 5, name: "Samuel Chan 陳志明", initials: "SC", div: "中文部", city: "Union City", phone: "+1 (510) 555-0345", email: "gen_131_husband@example.org", status: "present", family: "陳志明家 Chan family (Samuel, Cynthia)", activities: ["中文主日崇拜", "執事會"], note: "Audio/AV coworker." },
+      { id: 6, name: "Priscilla Feng 馮雅玲", initials: "PF", div: "The Crossing", city: "Hayward", phone: "+1 (510) 555-0344", email: "gen_130_wife@example.org", status: "present", family: "馮家 Feng family (Daniel, Priscilla)", activities: ["Sunday Worship", "Choir"], note: "Opted into printed directory." },
+    ];
+
+    const RAW_BASE = "https://raw.githubusercontent.com/vrwarp/attendees/ui-revamp-screenshots";
+    const STAGES = {
+      stage0: [
+        { img: `${RAW_BASE}/stage0/stage0_preview_light.png`, cap: "Stage 0 — Design System Tokens (Light)" },
+        { img: `${RAW_BASE}/stage0/stage0_preview_dark.png`, cap: "Stage 0 — Design System Tokens (Dark)" },
+      ],
+      stage1: [
+        { img: `${RAW_BASE}/stage1/stage1_attendees_desktop.png`, cap: "Stage 1 — WCAG AA Deep Teal Links (Bootstrap 5.1.3)" },
+        { img: `${RAW_BASE}/stage1/stage1_login_desktop.png`, cap: "Stage 1 — Login Cleanup & Contrast" },
+        { img: `${RAW_BASE}/stage1/stage1_attendances_mobile.png`, cap: "Stage 1 — Mobile Attendances Zero Overflow" },
+        { img: `${RAW_BASE}/stage1/stage1_print_config_mobile.png`, cap: "Stage 1 — Mobile Print Config Top-Aligned Labels" },
+      ],
+      stage2: [
+        { img: `${RAW_BASE}/stage2/stage2_home_desktop_light.png`, cap: "Stage 2 — Styling-Only Light (Original Navbar)" },
+        { img: `${RAW_BASE}/stage2/stage2_home_desktop_dark.png`, cap: "Stage 2 — Styling-Only Dark (Original Navbar)" },
+        { img: `${RAW_BASE}/stage2/stage2_attendees_desktop_dark.png`, cap: "Stage 2 — Dark Mode DevExtreme DataGrid" },
+        { img: `${RAW_BASE}/stage2/stage2_django_admin_light.png`, cap: "Stage 2 — Django 4.2 Admin Light Theme" },
+        { img: `${RAW_BASE}/stage2/stage2_django_admin_dark.png`, cap: "Stage 2 — Django 4.2 Admin Dark Theme (7.5:1 Headers)" },
+      ],
+      stage3: [
+        { img: `${RAW_BASE}/stage3/stage3_home_desktop_light.png`, cap: "Stage 3 — Collapsible Left Sidebar Shell" },
+        { img: `${RAW_BASE}/stage3/stage3_login_desktop_light.png`, cap: "Stage 3 — Card-Framed Auth Page" },
+        { img: `${RAW_BASE}/stage3/stage3_roll_call_mobile_light.png`, cap: "Stage 3 — Mobile Roll Call (44×44px Touch Targets)" },
+        { img: `${RAW_BASE}/stage3/stage3_roll_call_tablet_light.png`, cap: "Stage 3 — Tablet Roll Call (Unclipped Dates & Columns)" },
+      ],
+      stage4: [
+        { img: `${RAW_BASE}/stage4/after_home_desktop_light.png`, cap: "Stage 4 — Role-Aware Home Dashboard (Light)" },
+        { img: `${RAW_BASE}/stage4/after_home_desktop_dark.png`, cap: "Stage 4 — Role-Aware Home Dashboard (Dark)" },
+        { img: `${RAW_BASE}/stage4/after_attendee_detail_desktop_light.png`, cap: "Stage 4 — Sticky Attendee Hub Header (Desktop)" },
+        { img: `${RAW_BASE}/stage4/after_attendee_detail_mobile_light.png`, cap: "Stage 4 — Attendee Detail Mobile (Zero Clipping)" },
+        { img: `${RAW_BASE}/stage4/after_print_config_mobile_light.png`, cap: "Stage 4 — Guided Print Configurator (Mobile)" },
+        { img: `${RAW_BASE}/stage4/after_attendees_list_desktop_dark.png`, cap: "Stage 4 — Attendees DataGrid (Desktop Dark)" },
+      ],
+    };
+
+    const state = {
+      lang: "en",
+      theme: "light",
+      layout: "ultrawide",
+      view: "attendees",
+      selectedId: 1,
+      search: "",
+      galleryStage: "stage4",
+      editing: false,
+    };
+
+    const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k;
+
+    function setTheme(mode) {
+      state.theme = mode;
+      document.documentElement.setAttribute("data-theme", mode);
+      document.querySelectorAll("[data-theme-btn]").forEach((b) => b.classList.toggle("active", b.dataset.themeBtn === mode));
+    }
+
+    function setLayout(mode) {
+      state.layout = mode;
+      const canvas = document.getElementById("stageCanvas");
+      canvas.className = `stage-canvas mode-${mode}`;
+      document.querySelectorAll("[data-layout]").forEach((b) => b.classList.toggle("active", b.dataset.layout === mode));
+      render();
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+      render();
+    }
+
+    function setView(view) {
+      state.view = view;
+      document.querySelectorAll(".nav-btn, .bnav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+      render();
+    }
+
+    function selectAttendee(id) {
+      state.selectedId = id;
+      render();
+    }
+
+    function setAttendance(id, status) {
+      const a = ATTENDEES.find((x) => x.id === id);
+      if (a) a.status = status;
+      render();
+    }
+
+    function renderStaticLabels() {
+      document.getElementById("protoBadge").textContent = t("protoBadge");
+      document.getElementById("btnLayoutUltra").textContent = t("layoutUltra");
+      document.getElementById("btnLayoutDesk").textContent = t("layoutDesk");
+      document.getElementById("btnLayoutMob").textContent = t("layoutMob");
+      document.getElementById("btnLight").textContent = t("light");
+      document.getElementById("btnDark").textContent = t("dark");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+    }
+
+    function renderDetailPane() {
+      const pane = document.getElementById("detailPane");
+      const showDetail = state.layout === "ultrawide" && (state.view === "attendees" || state.view === "rollcall");
+      pane.classList.toggle("visible", showDetail);
+      if (!showDetail) {
+        pane.innerHTML = "";
+        return;
+      }
+      const a = ATTENDEES.find((x) => x.id === state.selectedId) || ATTENDEES[0];
+      pane.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ds-text-subtle);">${t("det_title")}</span>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ds-primary);">
+            <input type="checkbox" ${state.editing ? "checked" : ""} onchange="state.editing=this.checked;render();" />
+            ${t("det_edit")}
+          </label>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <div class="avatar-lg">${a.initials}</div>
+          <div>
+            <h2 style="margin:0;font-size:18px;">${a.name}</h2>
+            <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="chip chip-sage">${a.div}</span>
+              <span class="chip ${a.status === "present" ? "chip-success" : "chip-danger"}">${a.status === "present" ? t("rc_present") : t("rc_absent")}</span>
+            </div>
+          </div>
+        </div>
+        <div class="detail-field">
+          <label>${t("det_phone")}</label>
+          <input class="input tabular" value="${a.phone}" ${state.editing ? "" : "readonly"} />
+        </div>
+        <div class="detail-field">
+          <label>${t("det_email")}</label>
+          <input class="input" value="${a.email}" ${state.editing ? "" : "readonly"} />
+        </div>
+        <div class="detail-field">
+          <label>${t("col_city")}</label>
+          <input class="input" value="${a.city}" ${state.editing ? "" : "readonly"} />
+        </div>
+        <div class="detail-divider"></div>
+        <div class="detail-field">
+          <label>${t("det_family")}</label>
+          <div style="font-size:13.5px;color:var(--ds-text);">${a.family}</div>
+        </div>
+        <div class="detail-field">
+          <label>${t("det_activities")}</label>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
+            ${a.activities.map((act) => `<span class="chip chip-info">${act}</span>`).join("")}
+          </div>
+        </div>
+        <div class="detail-field">
+          <label>${t("det_note")}</label>
+          <div style="font-size:13px;color:var(--ds-text-muted);background:var(--ds-surface-subtle);padding:10px;border-radius:8px;">${a.note}</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
+          <button class="btn btn-primary" ${state.editing ? "" : "disabled style='opacity:0.55;cursor:not-allowed;'"}>💾 ${t("det_save")}</button>
+          <button class="btn">👥 ${t("det_merge")}</button>
+        </div>
+      `;
+    }
+
+    function renderWorkspace() {
+      const ws = document.getElementById("mainWorkspace");
+      if (state.view === "home") {
+        ws.innerHTML = `
+          <div style="max-width:960px;">
+            <h1 class="page-title">${t("home_welcome")}</h1>
+            <p class="page-sub">${t("home_sub")}</p>
+            <div class="dash-grid">
+              <button class="dash-card" onclick="setView('rollcall')">
+                <div class="dash-icon">✅</div>
+                <h3>${t("card_rollcall_t")}</h3>
+                <p>${t("card_rollcall_d")}</p>
+              </button>
+              <button class="dash-card" onclick="setView('attendees')">
+                <div class="dash-icon">👥</div>
+                <h3>${t("card_people_t")}</h3>
+                <p>${t("card_people_d")}</p>
+              </button>
+              <button class="dash-card" onclick="setView('print')">
+                <div class="dash-icon">🖨️</div>
+                <h3>${t("card_print_t")}</h3>
+                <p>${t("card_print_d")}</p>
+              </button>
+              <button class="dash-card" onclick="setView('admin')">
+                <div class="dash-icon">⚙️</div>
+                <h3>${t("card_admin_t")}</h3>
+                <p>${t("card_admin_d")}</p>
+              </button>
+              <button class="dash-card" onclick="setView('gallery')">
+                <div class="dash-icon">🖼️</div>
+                <h3>${t("card_gallery_t")}</h3>
+                <p>${t("card_gallery_d")}</p>
+              </button>
+            </div>
+            <div class="card" style="margin-top:20px;background:var(--ds-surface-subtle);font-size:12.5px;color:var(--ds-text-muted);">
+              ${t("home_notice")}
+            </div>
+          </div>
+        `;
+      } else if (state.view === "attendees") {
+        const q = state.search.trim().toLowerCase();
+        const rows = ATTENDEES.filter((a) => !q || a.name.toLowerCase().includes(q) || a.city.toLowerCase().includes(q) || a.div.toLowerCase().includes(q));
+        ws.innerHTML = `
+          <div class="page-header">
+            <h1 class="page-title">${t("att_title")}</h1>
+            <button class="btn btn-outline-success">${t("att_add")}</button>
+          </div>
+          ${state.layout === "ultrawide" ? `<div class="ultrawide-hint"><span>✨ ${t("att_ultra_hint")}</span></div>` : ""}
+          <div class="grid-wrap">
+            <div class="grid-toolbar">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn" onclick="state.search='';render();">☒ ${t("btn_reset")}</button>
+                <button class="btn">↗ ${t("btn_export")} ▾</button>
+                <button class="btn">❐ ${t("btn_columns")}</button>
+              </div>
+              <div style="flex:1;min-width:180px;max-width:300px;">
+                <input class="input" type="search" value="${state.search}" placeholder="🔍 ${t("att_search")}" oninput="state.search=this.value;renderWorkspace();" />
+              </div>
+            </div>
+            <table class="ds-table">
+              <thead>
+                <tr>
+                  <th>${t("col_name")}</th>
+                  <th>${t("col_div")}</th>
+                  <th class="hide-mobile">${t("col_city")}</th>
+                  <th class="hide-mobile">${t("col_phone")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map((a) => `
+                  <tr class="${a.id === state.selectedId ? "selected" : ""}" onclick="selectAttendee(${a.id})">
+                    <td><span class="link-text">${a.name}</span></td>
+                    <td><span class="chip chip-sage">${a.div}</span></td>
+                    <td class="hide-mobile">${a.city}</td>
+                    <td class="hide-mobile tabular">${a.phone}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (state.view === "rollcall") {
+        const presentCount = ATTENDEES.filter((a) => a.status === "present").length;
+        ws.innerHTML = `
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">${t("rc_title")}</h1>
+              <p class="page-sub">${t("rc_sub")}</p>
+            </div>
+            <span class="chip chip-success tabular" style="font-size:13px;padding:6px 12px;">${t("rc_summary")}: ${presentCount} / ${ATTENDEES.length}</span>
+          </div>
+          <div class="grid-wrap">
+            ${ATTENDEES.map((a) => `
+              <div class="roll-row" onclick="selectAttendee(${a.id})">
+                <div>
+                  <div style="font-weight:600;font-size:14.5px;">${a.name}</div>
+                  <div style="font-size:12.5px;color:var(--ds-text-muted);">${a.div} · ${a.city}</div>
+                </div>
+                <div class="roll-actions" onclick="event.stopPropagation()">
+                  <button class="roll-pill ${a.status === "present" ? "present-on" : ""}" onclick="setAttendance(${a.id}, 'present')">✓ ${t("rc_present")}</button>
+                  <button class="roll-pill ${a.status === "absent" ? "absent-on" : ""}" onclick="setAttendance(${a.id}, 'absent')">✕ ${t("rc_absent")}</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (state.view === "print") {
+        ws.innerHTML = `
+          <div style="max-width:760px;">
+            <h1 class="page-title" style="margin-bottom:12px;">${t("pr_title")}</h1>
+            <details class="card" style="background:var(--ds-surface-subtle);margin-bottom:14px;">
+              <summary style="font-weight:600;cursor:pointer;font-size:14px;">${t("pr_guide")}</summary>
+              <p style="margin:10px 0 0;font-size:13px;color:var(--ds-text-muted);line-height:1.5;">${t("pr_guide_body")}</p>
+            </details>
+            <div class="card">
+              <div class="detail-field">
+                <label>${t("pr_activity")} *</label>
+                <select class="input">
+                  <option>Sunday Worship 主日崇拜</option>
+                  <option>The Crossing Fellowship</option>
+                  <option>Junior Ministry</option>
+                </select>
+              </div>
+              <div class="detail-field">
+                <label>${t("pr_divisions")} *</label>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid var(--ds-border-strong);border-radius:8px;">
+                  <span class="chip chip-sage">Junior Ministry ×</span>
+                  <span class="chip chip-sage">The Crossing ×</span>
+                  <span class="chip chip-sage">中文部 ×</span>
+                  <span class="chip chip-sage">特會 ×</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+                <button class="btn btn-primary">🖨️ ${t("pr_gen_report")}</button>
+                <button class="btn btn-secondary">✉️ ${t("pr_gen_env")}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.view === "admin") {
+        ws.innerHTML = `
+          <div style="max-width:860px;">
+            <h1 class="page-title">${t("adm_title")}</h1>
+            <p class="page-sub" style="margin-bottom:14px;">${t("adm_sub")}</p>
+            <div class="card" style="padding:0;overflow:hidden;">
+              <div class="admin-header">
+                <strong style="color:${state.theme === "dark" ? "#E07A5F" : "#F4C4A8"};">Django administration</strong>
+                <span style="font-size:12px;">WELCOME, GOLDEN_SUPERUSER · VIEW SITE / LOG OUT</span>
+              </div>
+              <div style="padding:16px;">
+                <div style="border:1px solid var(--ds-border);border-radius:8px;overflow:hidden;margin-bottom:12px;">
+                  <div class="admin-module-head">PERSONS</div>
+                  <div style="padding:10px 12px;display:flex;justify-content:space-between;border-bottom:1px solid var(--ds-border);">
+                    <span class="link-text">Attendees</span><span>+ Add · ✎ Change</span>
+                  </div>
+                  <div style="padding:10px 12px;display:flex;justify-content:space-between;">
+                    <span class="link-text">Folks (Families)</span><span>+ Add · ✎ Change</span>
+                  </div>
+                </div>
+                <div style="border:1px solid var(--ds-border);border-radius:8px;overflow:hidden;">
+                  <div class="admin-module-head">OCCASIONS</div>
+                  <div style="padding:10px 12px;display:flex;justify-content:space-between;border-bottom:1px solid var(--ds-border);">
+                    <span class="link-text">Attendances</span><span>+ Add · ✎ Change</span>
+                  </div>
+                  <div style="padding:10px 12px;display:flex;justify-content:space-between;">
+                    <span class="link-text">Gatherings</span><span>+ Add · ✎ Change</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.view === "gallery") {
+        const items = STAGES[state.galleryStage] || STAGES.stage4;
+        ws.innerHTML = `
+          <div>
+            <h1 class="page-title">${t("gal_title")}</h1>
+            <p class="page-sub" style="margin-bottom:12px;">${t("gal_sub")}</p>
+            <div class="seg-group" style="margin-bottom:12px;">
+              ${["stage0", "stage1", "stage2", "stage3", "stage4"].map((s, idx) =>
+                `<button class="seg-btn ${state.galleryStage === s ? "active" : ""}" onclick="state.galleryStage='${s}';renderWorkspace();">Stage ${idx}</button>`
+              ).join("")}
+            </div>
+            <div class="gallery-grid">
+              ${items.map((item) => `
+                <div class="gallery-card">
+                  <a href="${item.img}" target="_blank" rel="noopener">
+                    <img src="${item.img}" alt="${item.cap}" loading="lazy" />
+                  </a>
+                  <div class="gallery-caption">${item.cap}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function render() {
+      renderStaticLabels();
+      renderWorkspace();
+      renderDetailPane();
+    }
+
+    render();
+  </script>
+</body>
+</html>
